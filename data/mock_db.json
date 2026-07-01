@@ -1,0 +1,206 @@
+{
+  "test_patient_999": {
+    "patientId": "test_patient_999",
+    "createdAt": "2026-06-22T07:42:11.143Z",
+    "updatedAt": "2026-06-22T07:42:11.143Z",
+    "sessions": [
+      {
+        "sessionId": "test_session_abc",
+        "timestamp": "2026-06-22T07:42:02.546Z",
+        "language": "en",
+        "symptomsRaw": "Mild cold symptoms",
+        "symptomsEnglish": "Mild cold symptoms",
+        "triageTier": "🟢 Self-care",
+        "explanation": "Test mock explanation",
+        "recommendations": [
+          "Rest",
+          "Drink water"
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Mild cold symptoms",
+            "timestamp": "2026-06-22T07:42:02.577Z"
+          },
+          {
+            "role": "model",
+            "content": "You can rest at home.",
+            "timestamp": "2026-06-22T07:42:02.577Z"
+          }
+        ],
+        "completed": true
+      }
+    ]
+  },
+  "pat_9f7tgys0": {
+    "patientId": "pat_9f7tgys0",
+    "createdAt": "2026-06-22T08:48:34.496Z",
+    "updatedAt": "2026-06-22T09:06:16.656Z",
+    "sessions": [
+      {
+        "sessionId": "ses_bcb8375a07fb096c",
+        "timestamp": "2026-06-22T08:48:32.002Z",
+        "language": "en",
+        "symptomsRaw": "dugda nadhukkubaa harganu narrakkisa",
+        "symptomsEnglish": "dugda nadhukkubaa harganu narrakkisa; dugda nadhukkubaa harganu narrakkisa",
+        "triageTier": "🟢 Self-care",
+        "explanation": "[Mock Translation to OM]: Your symptoms appear mild and of short duration. They are safe to manage at home with self-care measures and monitoring.",
+        "recommendations": [
+          "[Mock Translation to OM]: Get ample rest and avoid strenuous physical activity.",
+          "[Mock Translation to OM]: Stay well hydrated by drinking water or herbal teas.",
+          "[Mock Translation to OM]: Monitor your symptoms closely. If they persist for more than 3 days or get worse, see a doctor."
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "dugda nadhukkubaa harganu narrakkisa",
+            "contentEnglish": "dugda nadhukkubaa harganu narrakkisa",
+            "timestamp": "2026-06-22T08:48:32.011Z"
+          },
+          {
+            "role": "model",
+            "content": "How long have you been experiencing this, and are you having any other symptoms like fever or shortness of breath?",
+            "contentEnglish": "How long have you been experiencing this, and are you having any other symptoms like fever or shortness of breath?",
+            "timestamp": "2026-06-22T08:48:32.017Z"
+          },
+          {
+            "role": "user",
+            "content": "dugda nadhukkubaa harganu narrakkisa",
+            "contentEnglish": "[Mock Translation to EN from OM]: dugda nadhukkubaa harganu narrakkisa",
+            "timestamp": "2026-06-22T08:49:11.312Z"
+          },
+          {
+            "role": "model",
+            "content": "[Mock Translation to OM]: Your symptoms appear mild and of short duration. They are safe to manage at home with self-care measures and monitoring.",
+            "contentEnglish": "Your symptoms appear mild and of short duration. They are safe to manage at home with self-care measures and monitoring.",
+            "timestamp": "2026-06-22T08:49:11.315Z"
+          }
+        ],
+        "completed": true
+      },
+      {
+        "sessionId": "ses_ed2e424e06549840",
+        "timestamp": "2026-06-22T08:51:51.340Z",
+        "language": "om",
+        "symptomsRaw": "dugda nadhukkubaa harganu narrakkisa",
+        "symptomsEnglish": "dugda nadhukkubaa harganu narrakkisa; can we communicate in afaan oromo",
+        "triageTier": "🟢 Self-care",
+        "explanation": "[Mock Translation to OM]: Your symptoms appear mild and of short duration. They are safe to manage at home with self-care measures and monitoring.",
+        "recommendations": [
+          "[Mock Translation to OM]: Get ample rest and avoid strenuous physical activity.",
+          "[Mock Translation to OM]: Stay well hydrated by drinking water or herbal teas.",
+          "[Mock Translation to OM]: Monitor your symptoms closely. If they persist for more than 3 days or get worse, see a doctor."
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "dugda nadhukkubaa harganu narrakkisa",
+            "contentEnglish": "[Mock Translation to EN from OM]: dugda nadhukkubaa harganu narrakkisa",
+            "timestamp": "2026-06-22T08:51:51.340Z"
+          },
+          {
+            "role": "model",
+            "content": "[Mock Translation to OM]: How long have you been experiencing this, and are you having any other symptoms like fever or shortness of breath?",
+            "contentEnglish": "How long have you been experiencing this, and are you having any other symptoms like fever or shortness of breath?",
+            "timestamp": "2026-06-22T08:51:51.529Z"
+          },
+          {
+            "role": "user",
+            "content": "can we communicate in afaan oromo",
+            "contentEnglish": "[Mock Translation to EN from OM]: can we communicate in afaan oromo",
+            "timestamp": "2026-06-22T08:53:32.015Z"
+          },
+          {
+            "role": "model",
+            "content": "[Mock Translation to OM]: Your symptoms appear mild and of short duration. They are safe to manage at home with self-care measures and monitoring.",
+            "contentEnglish": "Your symptoms appear mild and of short duration. They are safe to manage at home with self-care measures and monitoring.",
+            "timestamp": "2026-06-22T08:53:32.017Z"
+          }
+        ],
+        "completed": true
+      },
+      {
+        "sessionId": "ses_e2acab1f3d8bd44e",
+        "timestamp": "2026-06-22T09:02:58.126Z",
+        "language": "en",
+        "symptomsRaw": "I am having sudden, sharp chest pain that spreads to my left arm, and I am finding it hard to breathe.",
+        "symptomsEnglish": "I am having sudden, sharp chest pain that spreads to my left arm, and I am finding it hard to breath",
+        "triageTier": "🔴 Emergency",
+        "explanation": "The symptoms reported (potential chest discomfort, breathing difficulty, or sudden severe onset) are high-risk indicators that require immediate medical evaluation.",
+        "recommendations": [
+          "Call your local emergency services immediately.",
+          "Do not drive yourself to the hospital; await an ambulance.",
+          "Stay calm and sit down in a comfortable position."
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "I am having sudden, sharp chest pain that spreads to my left arm, and I am finding it hard to breathe.",
+            "contentEnglish": "I am having sudden, sharp chest pain that spreads to my left arm, and I am finding it hard to breathe.",
+            "timestamp": "2026-06-22T09:02:58.126Z"
+          },
+          {
+            "role": "model",
+            "content": "How long have you been experiencing this, and are you having any other symptoms like fever or shortness of breath?",
+            "contentEnglish": "How long have you been experiencing this, and are you having any other symptoms like fever or shortness of breath?",
+            "timestamp": "2026-06-22T09:02:58.127Z"
+          },
+          {
+            "role": "user",
+            "content": "yeah i cant breath",
+            "contentEnglish": "yeah i cant breath",
+            "timestamp": "2026-06-22T09:03:37.948Z"
+          },
+          {
+            "role": "model",
+            "content": "The symptoms reported (potential chest discomfort, breathing difficulty, or sudden severe onset) are high-risk indicators that require immediate medical evaluation.",
+            "contentEnglish": "The symptoms reported (potential chest discomfort, breathing difficulty, or sudden severe onset) are high-risk indicators that require immediate medical evaluation.",
+            "timestamp": "2026-06-22T09:03:37.949Z"
+          }
+        ],
+        "completed": true
+      },
+      {
+        "sessionId": "ses_73d853c5d01497db",
+        "timestamp": "2026-06-22T09:04:55.022Z",
+        "language": "en",
+        "symptomsRaw": "I have had a fever of 38.5C for the past four days, along with a dry cough and general body aches.",
+        "symptomsEnglish": "I have had a fever of 38.5C for the past four days, along with a dry cough and general body aches.; ",
+        "triageTier": "🔴 Emergency",
+        "explanation": "The symptoms reported (potential chest discomfort, breathing difficulty, or sudden severe onset) are high-risk indicators that require immediate medical evaluation.",
+        "recommendations": [
+          "Call your local emergency services immediately.",
+          "Do not drive yourself to the hospital; await an ambulance.",
+          "Stay calm and sit down in a comfortable position."
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "I have had a fever of 38.5C for the past four days, along with a dry cough and general body aches.",
+            "contentEnglish": "I have had a fever of 38.5C for the past four days, along with a dry cough and general body aches.",
+            "timestamp": "2026-06-22T09:04:55.022Z"
+          },
+          {
+            "role": "model",
+            "content": "How long have you been experiencing this, and are you having any other symptoms like fever or shortness of breath?",
+            "contentEnglish": "How long have you been experiencing this, and are you having any other symptoms like fever or shortness of breath?",
+            "timestamp": "2026-06-22T09:04:55.024Z"
+          },
+          {
+            "role": "user",
+            "content": "almost one week and i have  been expiriancing fever also shortness of breath when i sleep",
+            "contentEnglish": "almost one week and i have  been expiriancing fever also shortness of breath when i sleep",
+            "timestamp": "2026-06-22T09:06:13.413Z"
+          },
+          {
+            "role": "model",
+            "content": "The symptoms reported (potential chest discomfort, breathing difficulty, or sudden severe onset) are high-risk indicators that require immediate medical evaluation.",
+            "contentEnglish": "The symptoms reported (potential chest discomfort, breathing difficulty, or sudden severe onset) are high-risk indicators that require immediate medical evaluation.",
+            "timestamp": "2026-06-22T09:06:13.418Z"
+          }
+        ],
+        "completed": true
+      }
+    ]
+  }
+}
