@@ -18,29 +18,23 @@ if (apiKey) {
   isMockLLM = true;
 }
 
-// Fallback Model constant
-const MODEL_NAME = 'gemini-2.5-flash';
+const MODEL_NAME = 'gemini-2.0-flash-lite';
 
 /**
- * Translates non-English patient text into English.
+ * Translates non-English patient text into English for internal processing only.
  */
 export async function translateToEnglish(text: string, fromLang: 'en' | 'am' | 'om'): Promise<string> {
-  if (fromLang === 'en' || !text.trim()) {
-    return text;
-  }
-
-  if (isMockLLM || !ai) {
-    return `[Mock Translation to EN from ${fromLang.toUpperCase()}]: ${text}`;
-  }
+  if (fromLang === 'en' || !text.trim()) return text;
+  if (isMockLLM || !ai) return `[Mock Translation to EN from ${fromLang.toUpperCase()}]: ${text}`;
 
   try {
     const langName = fromLang === 'am' ? 'Amharic' : 'Afaan Oromo';
     const response = await ai.models.generateContent({
       model: MODEL_NAME,
-      contents: `You are a professional medical translator. Translate the following text from ${langName} to English. 
-Return ONLY the direct English translation without any comments, explanations, or quotes.
-Text to translate:
-"${text}"`,
+      contents: `You are an expert Ethiopian medical translator.
+Translate this ${langName} text to English accurately.
+Preserve all medical meaning. Return ONLY the English translation, nothing else.
+Text: "${text}"`,
     });
     return response.text?.trim() || text;
   } catch (error) {
@@ -50,26 +44,23 @@ Text to translate:
 }
 
 /**
- * Translates English triage text back to the patient's language.
+ * NOT USED ANYMORE - AI now responds directly in the patient language.
+ * Kept for backwards compatibility only.
  */
 export async function translateFromEnglish(text: string, toLang: 'en' | 'am' | 'om'): Promise<string> {
-  if (toLang === 'en' || !text.trim()) {
-    return text;
-  }
-
-  if (isMockLLM || !ai) {
-    return `[Mock Translation to ${toLang.toUpperCase()}]: ${text}`;
-  }
+  if (toLang === 'en' || !text.trim()) return text;
+  if (isMockLLM || !ai) return `[Mock Translation to ${toLang.toUpperCase()}]: ${text}`;
 
   try {
     const langName = toLang === 'am' ? 'Amharic' : 'Afaan Oromo';
     const response = await ai.models.generateContent({
       model: MODEL_NAME,
-      contents: `You are a professional medical translator. Translate the following English text to ${langName}. 
-Translate accurately and maintain a compassionate, patient-friendly tone suitable for healthcare communication.
-Return ONLY the direct translation without any comments, notes, or quotes.
-Text to translate:
-"${text}"`,
+      contents: `You are an expert Ethiopian medical translator fluent in ${langName}.
+Translate this English medical text to ${langName}.
+Use natural, warm, simple everyday ${langName} that any patient can understand.
+Do NOT leave any English words untranslated.
+Return ONLY the ${langName} translation, nothing else.
+Text: "${text}"`,
     });
     return response.text?.trim() || text;
   } catch (error) {
@@ -86,64 +77,110 @@ export interface TriageResult {
 }
 
 /**
- * Core symptom triage agent. Resolves the next triage step or reaches a recommendation.
+ * Core symptom triage agent.
+ * Now responds DIRECTLY in the patient language - no translation step needed.
  */
 export async function triageSymptoms(
   messages: ChatMessage[],
-  historySessions: PatientSession[]
+  historySessions: PatientSession[],
+  patientLanguage: 'en' | 'am' | 'om' = 'en'
 ): Promise<TriageResult> {
-  // Format past history for context
+
+  // Build history context
   let historyContext = 'No past medical visits found for this patient.';
   if (historySessions && historySessions.length > 0) {
     historyContext = historySessions
-      .map((s, idx) => {
-        return `${idx + 1}. Date: ${new Date(s.timestamp).toLocaleDateString()}, Symptoms reported: "${s.symptomsEnglish}", Triage decision: "${s.triageTier}".`;
-      })
+      .map((s, idx) => `${idx + 1}. Date: ${new Date(s.timestamp).toLocaleDateString()}, Symptoms: "${s.symptomsEnglish}", Triage: "${s.triageTier}".`)
       .join('\n');
   }
 
-  // Format current session messages
+  // Build chat context using English translations for reasoning
   const chatContext = messages
-    .map(m => `${m.role === 'user' ? 'Patient' : 'Triage Nurse'}: "${m.content}"`)
+    .map(m => `${m.role === 'user' ? 'Patient' : 'Triage Nurse'}: "${m.contentEnglish || m.content}"`)
     .join('\n');
 
-  if (isMockLLM || !ai) {
-    return runMockTriage(messages);
-  }
+  if (isMockLLM || !ai) return runMockTriage(messages, patientLanguage);
 
-  const systemInstruction = `You are a professional, compassionate medical triage nurse hotline operator.
-Your job is to triage patient symptoms into one of three urgency tiers:
-- 🟢 Self-care (Safe to manage at home, monitor)
-- 🟡 See a doctor soon (Not urgent, but needs professional medical evaluation)
-- 🔴 Emergency (Seek immediate emergency care, e.g., chest pain, breathing difficulty, sudden severe pain)
+  // Determine the response language instructions
+  const languageInstructions = patientLanguage === 'am'
+    ? `RESPONSE LANGUAGE: You MUST respond entirely in Amharic (አማርኛ).
+- Use natural, warm, conversational Amharic that a patient in Ethiopia would easily understand
+- Use proper Amharic script (Ge'ez/Ethiopic alphabet)
+- Use simple everyday words, not complex medical jargon
+- Keep the tone caring and reassuring like a trusted health worker
+- Do NOT include any English words in your response
+- Do NOT transliterate English into Amharic script`
+    : patientLanguage === 'om'
+    ? `RESPONSE LANGUAGE: You MUST respond entirely in Afaan Oromo.
+- Use natural, warm, conversational Afaan Oromo that a patient in Ethiopia/Oromia would easily understand
+- Use proper Afaan Oromo grammar and spelling
+- Use simple everyday words, not complex medical jargon
+- Keep the tone caring and reassuring like a trusted health worker
+- Do NOT include any English words in your response`
+    : `RESPONSE LANGUAGE: Respond in clear, simple English.`;
 
-Follow these rules:
-1. Conduct a safe intake. Ask clarifying follow-up questions one by one (e.g., about severity, duration, onset, and key red-flag associated symptoms).
-2. Avoid overwhelming the patient. Never ask more than 1 or 2 clear questions at once.
-3. Review the patient's historical records. If they have repeated symptoms (e.g. 3rd time reporting headaches this month), factor this into your reasoning (e.g., escalating from Self-care to See a doctor soon) and mention the pattern to them.
-4. When you have enough information, decide on the triage tier. If you are borderline or uncertain, ALWAYS default to the more cautious tier (Never under-triage).
-5. Explain your reasoning in simple, plain language. Explain *why* you chose the tier.
-6. Provide a list of actionable next steps/recommendations.
-7. Output your response ONLY as a JSON object matching this schema:
+  const systemInstruction = `You are Fayyaa, a professional and compassionate health triage assistant serving patients in Ethiopia.
+You help patients understand the urgency of their symptoms and guide them to the right level of care.
+
+${languageInstructions}
+
+CRITICAL SAFETY RULE - CHECK THIS FIRST:
+If the patient mentions ANY of these, IMMEDIATELY classify as Emergency without asking questions:
+- Chest pain or tightness
+- Cannot breathe or difficulty breathing
+- Unconscious, fainting, or collapsed
+- Stroke symptoms (sudden numbness, confusion, vision loss, severe headache)
+- Severe uncontrolled bleeding
+- Seizure or convulsion
+- Poisoning or overdose
+- Severe allergic reaction or throat swelling
+- Severe burns
+
+SYMPTOM VALIDATION RULE:
+- If the patient message is NOT describing a medical symptom (greetings, random text, questions about you), gently redirect them:
+  Ask them to describe their symptoms in the response language
+- Set nextQuestion to the redirection message, triageTier to null
+
+HISTORY AWARENESS:
+- Review patient visit history carefully
+- If the same symptom appears 3+ times this month, escalate the tier and mention the pattern warmly
+- Example in Amharic: "ባለፈው ወር ሦስት ጊዜ ራስ ምታት ሪፖርት አድርገዋል - ሀኪምን ማማከር ያስፈልጋል"
+
+TRIAGE CONDUCT:
+1. Ask ONE clear follow-up question at a time (severity 1-10, duration, other symptoms)
+2. Gather enough information before deciding - at least 2-3 exchanges
+3. When uncertain, ALWAYS choose the more cautious tier
+4. Explain your reasoning warmly and simply
+5. Give practical, actionable recommendations
+
+TRIAGE TIERS:
+- Self-care (🟢): Safe to manage at home with rest and monitoring
+- See a doctor soon (🟡): Needs medical evaluation within 1-3 days
+- Emergency (🔴): Seek immediate care RIGHT NOW - potentially life threatening
+
+OUTPUT: Respond ONLY as valid JSON, nothing else before or after:
 {
-  "nextQuestion": string | null, // The follow-up question to ask the patient. Null if a triage decision has been reached.
-  "triageTier": "🟢 Self-care" | "🟡 See a doctor soon" | "🔴 Emergency" | null, // Set to the tier if decision is reached, else null.
-  "explanation": string, // Explanation of your thinking (if decision reached) or a reassurance (if still asking questions).
-  "recommendations": string[] // Next steps (if decision reached, e.g. "Drink plenty of water", "Go to the nearest ER"), empty array if still asking questions.
-}`;
+  "nextQuestion": string | null,
+  "triageTier": "🟢 Self-care" | "🟡 See a doctor soon" | "🔴 Emergency" | null,
+  "explanation": string,
+  "recommendations": string[]
+}
+
+IMPORTANT: All text values in the JSON (nextQuestion, explanation, recommendations) 
+MUST be written in the patient's language as specified above.`;
 
   try {
     const response = await ai.models.generateContent({
       model: MODEL_NAME,
       contents: `
-=== PATIENT VISITS HISTORY ===
+=== PATIENT VISIT HISTORY ===
 ${historyContext}
 
-=== CURRENT TRIAGE CHAT DIALOGUE ===
+=== CURRENT CONVERSATION ===
 ${chatContext}
 
-============================
-Analyze the symptoms and reply in JSON format only.
+===========================
+Analyze carefully and respond in JSON format only.
 `,
       config: {
         systemInstruction,
@@ -154,20 +191,20 @@ Analyze the symptoms and reply in JSON format only.
     const rawText = response.text?.trim() || '';
     const parsed: TriageResult = JSON.parse(rawText);
     return parsed;
+
   } catch (error) {
     console.error('Error in Gemini triage agent:', error);
-    // Graceful fallback to mock triage on error
-    return runMockTriage(messages);
+    return runMockTriage(messages, patientLanguage);
   }
 }
 
 /**
- * Summarizes the current session's symptoms in English.
+ * Summarizes the session symptoms in English for storage.
  */
 export async function summarizeSymptomsEnglish(messages: ChatMessage[]): Promise<string> {
   const chatContext = messages
     .filter(m => m.role === 'user')
-    .map(m => m.content)
+    .map(m => m.contentEnglish || m.content)
     .join('; ');
 
   if (isMockLLM || !ai || !chatContext.trim()) {
@@ -177,7 +214,7 @@ export async function summarizeSymptomsEnglish(messages: ChatMessage[]): Promise
   try {
     const response = await ai.models.generateContent({
       model: MODEL_NAME,
-      contents: `Summarize the patient's symptoms mentioned in the following text in one short phrase (under 10 words).
+      contents: `Summarize the patient's symptoms in one short English phrase under 10 words.
 Text: "${chatContext}"
 Summary:`,
     });
@@ -189,33 +226,40 @@ Summary:`,
 }
 
 /**
- * Local mock logic to run triage offline without API keys
+ * Mock triage fallback when no API key is available.
  */
-function runMockTriage(messages: ChatMessage[]): TriageResult {
+function runMockTriage(messages: ChatMessage[], lang: 'en' | 'am' | 'om' = 'en'): TriageResult {
   const userMessages = messages.filter(m => m.role === 'user');
   const lastMsg = userMessages[userMessages.length - 1]?.content.toLowerCase() || '';
 
-  // Step 1: Intake - Ask details
-  if (userMessages.length === 1) {
-    return {
-      nextQuestion: 'How long have you been experiencing this, and are you having any other symptoms like fever or shortness of breath?',
-      triageTier: null,
-      explanation: 'Gathering more context regarding symptom onset and associated severity markers.',
-      recommendations: [],
-    };
-  }
-
-  // Step 2: Urgency Triage Reasoning
-  if (lastMsg.includes('chest') || lastMsg.includes('breath') || lastMsg.includes('severe') || lastMsg.includes('numb')) {
+  const emergencyKeywords = ['chest', 'breath', 'breathing', 'unconscious', 'faint', 'collapsed', 'seizure', 'stroke', 'overdose', 'bleeding heavily', 'severe'];
+  if (emergencyKeywords.some(kw => lastMsg.includes(kw))) {
     return {
       nextQuestion: null,
       triageTier: '🔴 Emergency',
-      explanation: 'The symptoms reported (potential chest discomfort, breathing difficulty, or sudden severe onset) are high-risk indicators that require immediate medical evaluation.',
-      recommendations: [
-        'Call your local emergency services immediately.',
-        'Do not drive yourself to the hospital; await an ambulance.',
-        'Stay calm and sit down in a comfortable position.'
-      ],
+      explanation: lang === 'am'
+        ? 'የተገለጹት ምልክቶች አስቸኳይ የሕክምና እርዳታ የሚያስፈልጋቸው ናቸው።'
+        : lang === 'om'
+        ? 'Mallattooleen ibsitan gargaarsa fayyaa hatattamaa barbaada.'
+        : 'The symptoms you described require immediate emergency medical attention.',
+      recommendations: lang === 'am'
+        ? ['አሁኑኑ የአደጋ ጊዜ አገልግሎት ይደውሉ።', 'ብቻዎን ሆስፒታል አይሂዱ።', 'ተቀምጠው ሰው ይጠራሉ።']
+        : lang === 'om'
+        ? ['Amma tajaajila hatattamaa bilbilaa.', 'Hospitaala kophaa hin deemina.', 'Teessee nama biraa waamaa.']
+        : ['Call emergency services immediately.', 'Do not drive yourself.', 'Stay calm and sit down.'],
+    };
+  }
+
+  if (userMessages.length === 1) {
+    return {
+      nextQuestion: lang === 'am'
+        ? 'ይህ ምልክት ለምን ያህል ጊዜ ቆይቷል? ከ1-10 ደረጃ ቢሰጡ ምን ያህል ከባድ ነው?'
+        : lang === 'om'
+        ? 'Mallattoon kun yeroo meeqa ture? Sadarkaa 1-10 irratti cimina isaa meeqa?'
+        : 'How long have you been experiencing this? On a scale of 1-10, how severe is it?',
+      triageTier: null,
+      explanation: '',
+      recommendations: [],
     };
   }
 
@@ -223,25 +267,31 @@ function runMockTriage(messages: ChatMessage[]): TriageResult {
     return {
       nextQuestion: null,
       triageTier: '🟡 See a doctor soon',
-      explanation: 'Your symptoms have persisted or include systemic signs (like fever or pain) which should be checked by a healthcare provider, though they do not appear immediately life-threatening.',
-      recommendations: [
-        'Schedule an appointment with your primary care doctor within the next 24-48 hours.',
-        'Monitor your temperature regularly.',
-        'Get plenty of rest and stay hydrated.',
-        'If symptoms worsen suddenly, seek emergency care.'
-      ],
+      explanation: lang === 'am'
+        ? 'ምልክቶቹ ሀኪም ማማከር የሚያስፈልጉ ናቸው። አስቸኳይ አይደሉም ነገር ግን በ1-2 ቀን ውስጥ ሀኪም ያማክሩ።'
+        : lang === 'om'
+        ? 'Mallattooleen kee hakiima argachuu barbaadu. Ariifachiisaa miti garuu guyyaa 1-2 keessatti hakiima argadhu.'
+        : 'Your symptoms need medical evaluation. Not urgent but see a doctor within 1-2 days.',
+      recommendations: lang === 'am'
+        ? ['በ24-48 ሰዓት ውስጥ ሀኪም ያማክሩ።', 'ሙቀትዎን ያዘወትሩ ይለኩ።', 'ብዙ ውሃ ይጠጡ እና ያርፉ።']
+        : lang === 'om'
+        ? ['Saatii 24-48 keessatti hakiima argadhu.', 'Ho\'a qaamaa kee yeroo yeroon madaali.', 'Bishaan baay\'ee dhugii boqodhu.']
+        : ['See a doctor within 24-48 hours.', 'Monitor your temperature.', 'Rest and drink plenty of water.'],
     };
   }
 
-  // Default to Self-Care
   return {
     nextQuestion: null,
     triageTier: '🟢 Self-care',
-    explanation: 'Your symptoms appear mild and of short duration. They are safe to manage at home with self-care measures and monitoring.',
-    recommendations: [
-      'Get ample rest and avoid strenuous physical activity.',
-      'Stay well hydrated by drinking water or herbal teas.',
-      'Monitor your symptoms closely. If they persist for more than 3 days or get worse, see a doctor.'
-    ],
+    explanation: lang === 'am'
+      ? 'ምልክቶቹ ቀላል ናቸው። በቤት ውስጥ ሆነው ማረፍና ውሃ መጠጣት ይረዳዎታል።'
+      : lang === 'om'
+      ? 'Mallattooleen kee salphaa dha. Boqonnaa fi bishaan dhuguu si gargaara.'
+      : 'Your symptoms appear mild and can be managed at home with rest.',
+    recommendations: lang === 'am'
+      ? ['ያርፉ እና ብዙ ውሃ ይጠጡ።', 'ምልክቶቹ ቢቀጥሉ ለ3 ቀናት በላይ ሀኪም ያማክሩ።']
+      : lang === 'om'
+      ? ['Boqodhu fi bishaan baay\'ee dhugii.', 'Mallattooleen guyyaa 3 ol yoo itti fufe hakiima argadhu.']
+      : ['Rest and drink plenty of water.', 'If symptoms persist more than 3 days, see a doctor.'],
   };
 }

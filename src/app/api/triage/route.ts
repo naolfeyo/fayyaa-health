@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { getPatientRecord, savePatientSession, PatientSession, ChatMessage } from '@/lib/db';
-import { translateToEnglish, translateFromEnglish, triageSymptoms, summarizeSymptomsEnglish } from '@/lib/gemini';
+import { translateToEnglish, triageSymptoms, summarizeSymptomsEnglish } from '@/lib/gemini';
 
 const generateId = () => crypto.randomBytes(8).toString('hex');
 
@@ -20,11 +20,11 @@ export async function POST(req: NextRequest) {
     const patientId = reqPatientId || `pat_${generateId()}`;
     const sessionId = reqSessionId || `ses_${generateId()}`;
 
-    // 1. Fetch patient records (history of past sessions)
+    // 1. Fetch patient history
     const patientRecord = await getPatientRecord(patientId);
     const pastSessions = patientRecord ? patientRecord.sessions.filter(s => s.completed) : [];
 
-    // Find the active session or initialize a new one
+    // Find active session or create new one
     let session: PatientSession | undefined;
     if (patientRecord && reqSessionId) {
       session = patientRecord.sessions.find(s => s.sessionId === sessionId);
@@ -45,10 +45,10 @@ export async function POST(req: NextRequest) {
       };
     }
 
-    // 2. Translate the patient's new message to English
+    // 2. Translate patient message to English for internal storage/history
     const englishText = await translateToEnglish(text, language);
 
-    // 3. Append user message to history (with translation cached)
+    // 3. Add user message to session
     const userMessage: ChatMessage = {
       role: 'user',
       content: text,
@@ -57,39 +57,28 @@ export async function POST(req: NextRequest) {
     };
     session.messages.push(userMessage);
 
-    // Set initial symptoms if this is the first message
     if (session.messages.filter(m => m.role === 'user').length === 1) {
       session.symptomsRaw = text;
       session.symptomsEnglish = englishText;
     }
 
-    // 4. Prepare English chat logs for the triage agent
-    const englishMessagesForAgent = session.messages.map(m => ({
-      role: m.role,
-      content: m.contentEnglish || m.content,
-      timestamp: m.timestamp,
-    }));
-
-    // 5. Invoke the Core Triage Agent (Gemini) in English, passing history
-    const triageResult = await triageSymptoms(englishMessagesForAgent, pastSessions);
-
-    let modelResponseContent = '';
-    let translatedExplanation = '';
-    let translatedRecs: string[] = [];
+    // 4. Call triage agent - NOW passes language so AI responds directly in patient language
+    // No translation step needed after this - AI handles it natively
+    const triageResult = await triageSymptoms(
+      session.messages,
+      pastSessions,
+      language as 'en' | 'am' | 'om'
+    );
 
     if (triageResult.nextQuestion) {
-      // Still in Intake phase: translate follow-up question to patient's language
-      modelResponseContent = await translateFromEnglish(triageResult.nextQuestion, language);
-      
+      // Still gathering information - AI already responded in patient language
       const modelMessage: ChatMessage = {
         role: 'model',
-        content: modelResponseContent,
-        contentEnglish: triageResult.nextQuestion,
+        content: triageResult.nextQuestion, // Already in patient language
+        contentEnglish: triageResult.nextQuestion, // Same since AI reasoned in target lang
         timestamp: new Date().toISOString(),
       };
       session.messages.push(modelMessage);
-
-      // Save intermediate state
       await savePatientSession(patientId, session);
 
       return NextResponse.json({
@@ -101,48 +90,41 @@ export async function POST(req: NextRequest) {
         sessionId,
         patientId,
       });
+
     } else if (triageResult.triageTier) {
-      // Triage tier determined: translate explanation and recommendations
-      translatedExplanation = await translateFromEnglish(triageResult.explanation, language);
-      translatedRecs = await Promise.all(
-        triageResult.recommendations.map(r => translateFromEnglish(r, language))
-      );
-
-      modelResponseContent = translatedExplanation;
-
+      // Triage complete - AI already responded in patient language
       const modelMessage: ChatMessage = {
         role: 'model',
-        content: modelResponseContent,
+        content: triageResult.explanation, // Already in patient language
         contentEnglish: triageResult.explanation,
         timestamp: new Date().toISOString(),
       };
       session.messages.push(modelMessage);
 
-      // Generate a consolidated summary of the session symptoms in English
       const finalSummary = await summarizeSymptomsEnglish(session.messages);
 
-      // Update session to completed status
       session.triageTier = triageResult.triageTier;
-      session.explanation = translatedExplanation;
-      session.recommendations = translatedRecs;
+      session.explanation = triageResult.explanation;
+      session.recommendations = triageResult.recommendations;
       session.symptomsEnglish = finalSummary;
       session.completed = true;
 
-      // Save final state
       await savePatientSession(patientId, session);
 
       return NextResponse.json({
         message: modelMessage,
         triageTier: triageResult.triageTier,
-        explanation: translatedExplanation,
-        recommendations: translatedRecs,
+        explanation: triageResult.explanation,
+        recommendations: triageResult.recommendations,
         completed: true,
         sessionId,
         patientId,
       });
+
     } else {
-      throw new Error('Triage agent returned an invalid response (neither nextQuestion nor triageTier was provided).');
+      throw new Error('Triage agent returned invalid response.');
     }
+
   } catch (error) {
     console.error('Error in POST /api/triage:', error);
     return NextResponse.json(

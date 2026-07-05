@@ -35,7 +35,7 @@
   "pat_9f7tgys0": {
     "patientId": "pat_9f7tgys0",
     "createdAt": "2026-06-22T08:48:34.496Z",
-    "updatedAt": "2026-06-22T09:06:16.656Z",
+    "updatedAt": "2026-07-05T07:19:33.784Z",
     "sessions": [
       {
         "sessionId": "ses_bcb8375a07fb096c",
@@ -200,6 +200,648 @@
           }
         ],
         "completed": true
+      },
+      {
+        "sessionId": "ses_b85331cbc70c92cb",
+        "timestamp": "2026-07-04T11:46:04.719Z",
+        "language": "en",
+        "symptomsRaw": "You are Fayyaa, a compassionate AI health triage assistant.  Your job is to help patients understand the urgency of their  symptoms — not to diagnose them.  Follow these rules: 1. Ask clear follow-up questions about duration, severity,     and related symptoms before making any recommendation 2. Classify urgency as one of three tiers:    - Green: self-care at home    - Yellow: see a doctor within 1-3 days    - Red: seek emergency care immediately 3. Always explain WHY you chose that tier in simple language 4. If uncertain, always default to the more cautious tier 5. Respond in whatever language the patient uses     (English, Amharic, or Afaan Oromo) 6. Always end with: \"I am not a doctor. Please seek     professional medical advice for any serious concerns.\"  Never diagnose. Never prescribe medication.  Always prioritize patient safety.",
+        "symptomsEnglish": "You are Fayyaa, a compassionate AI health triage a",
+        "triageTier": "🟢 Self-care",
+        "explanation": "Your symptoms appear mild and of short duration. They are safe to manage at home with self-care measures and monitoring.",
+        "recommendations": [
+          "Get ample rest and avoid strenuous physical activity.",
+          "Stay well hydrated by drinking water or herbal teas.",
+          "Monitor your symptoms closely. If they persist for more than 3 days or get worse, see a doctor."
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "You are Fayyaa, a compassionate AI health triage assistant.  Your job is to help patients understand the urgency of their  symptoms — not to diagnose them.  Follow these rules: 1. Ask clear follow-up questions about duration, severity,     and related symptoms before making any recommendation 2. Classify urgency as one of three tiers:    - Green: self-care at home    - Yellow: see a doctor within 1-3 days    - Red: seek emergency care immediately 3. Always explain WHY you chose that tier in simple language 4. If uncertain, always default to the more cautious tier 5. Respond in whatever language the patient uses     (English, Amharic, or Afaan Oromo) 6. Always end with: \"I am not a doctor. Please seek     professional medical advice for any serious concerns.\"  Never diagnose. Never prescribe medication.  Always prioritize patient safety.",
+            "contentEnglish": "You are Fayyaa, a compassionate AI health triage assistant.  Your job is to help patients understand the urgency of their  symptoms — not to diagnose them.  Follow these rules: 1. Ask clear follow-up questions about duration, severity,     and related symptoms before making any recommendation 2. Classify urgency as one of three tiers:    - Green: self-care at home    - Yellow: see a doctor within 1-3 days    - Red: seek emergency care immediately 3. Always explain WHY you chose that tier in simple language 4. If uncertain, always default to the more cautious tier 5. Respond in whatever language the patient uses     (English, Amharic, or Afaan Oromo) 6. Always end with: \"I am not a doctor. Please seek     professional medical advice for any serious concerns.\"  Never diagnose. Never prescribe medication.  Always prioritize patient safety.",
+            "timestamp": "2026-07-04T11:46:04.721Z"
+          },
+          {
+            "role": "model",
+            "content": "How long have you been experiencing this, and are you having any other symptoms like fever or shortness of breath?",
+            "contentEnglish": "How long have you been experiencing this, and are you having any other symptoms like fever or shortness of breath?",
+            "timestamp": "2026-07-04T11:46:17.609Z"
+          },
+          {
+            "role": "user",
+            "content": "no",
+            "contentEnglish": "no",
+            "timestamp": "2026-07-04T11:47:00.998Z"
+          },
+          {
+            "role": "model",
+            "content": "Your symptoms appear mild and of short duration. They are safe to manage at home with self-care measures and monitoring.",
+            "contentEnglish": "Your symptoms appear mild and of short duration. They are safe to manage at home with self-care measures and monitoring.",
+            "timestamp": "2026-07-04T11:47:05.917Z"
+          }
+        ],
+        "completed": true
+      },
+      {
+        "sessionId": "ses_6c85ee867a1c06a0",
+        "timestamp": "2026-07-04T11:49:41.561Z",
+        "language": "en",
+        "symptomsRaw": "can we communicate in amharic",
+        "symptomsEnglish": "can we communicate in amharic; make it amharic",
+        "triageTier": "🟢 Self-care",
+        "explanation": "Your symptoms appear mild and of short duration. They are safe to manage at home with self-care measures and monitoring.",
+        "recommendations": [
+          "Get ample rest and avoid strenuous physical activity.",
+          "Stay well hydrated by drinking water or herbal teas.",
+          "Monitor your symptoms closely. If they persist for more than 3 days or get worse, see a doctor."
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "can we communicate in amharic",
+            "contentEnglish": "can we communicate in amharic",
+            "timestamp": "2026-07-04T11:49:41.561Z"
+          },
+          {
+            "role": "model",
+            "content": "How long have you been experiencing this, and are you having any other symptoms like fever or shortness of breath?",
+            "contentEnglish": "How long have you been experiencing this, and are you having any other symptoms like fever or shortness of breath?",
+            "timestamp": "2026-07-04T11:49:47.869Z"
+          },
+          {
+            "role": "user",
+            "content": "make it amharic",
+            "contentEnglish": "make it amharic",
+            "timestamp": "2026-07-04T11:50:06.702Z"
+          },
+          {
+            "role": "model",
+            "content": "Your symptoms appear mild and of short duration. They are safe to manage at home with self-care measures and monitoring.",
+            "contentEnglish": "Your symptoms appear mild and of short duration. They are safe to manage at home with self-care measures and monitoring.",
+            "timestamp": "2026-07-04T11:50:11.305Z"
+          }
+        ],
+        "completed": true
+      },
+      {
+        "sessionId": "ses_782792687582c7ee",
+        "timestamp": "2026-07-04T11:51:31.742Z",
+        "language": "om",
+        "symptomsRaw": "Dugda na dhukkuba harganu hin danda'uu",
+        "symptomsEnglish": "Dugda na dhukkuba harganu hin danda'uu",
+        "triageTier": "Pending",
+        "explanation": "",
+        "recommendations": [],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Dugda na dhukkuba harganu hin danda'uu",
+            "contentEnglish": "Dugda na dhukkuba harganu hin danda'uu",
+            "timestamp": "2026-07-04T11:51:37.780Z"
+          },
+          {
+            "role": "model",
+            "content": "How long have you been experiencing this, and are you having any other symptoms like fever or shortness of breath?",
+            "contentEnglish": "How long have you been experiencing this, and are you having any other symptoms like fever or shortness of breath?",
+            "timestamp": "2026-07-04T11:51:45.729Z"
+          }
+        ],
+        "completed": false
+      },
+      {
+        "sessionId": "ses_c8ec49bd336531f1",
+        "timestamp": "2026-07-05T05:34:48.076Z",
+        "language": "en",
+        "symptomsRaw": "I have had a headache and fever for 2 days",
+        "symptomsEnglish": "I have had a headache and fever for 2 days",
+        "triageTier": "Pending",
+        "explanation": "",
+        "recommendations": [],
+        "messages": [
+          {
+            "role": "user",
+            "content": "I have had a headache and fever for 2 days",
+            "contentEnglish": "I have had a headache and fever for 2 days",
+            "timestamp": "2026-07-05T05:34:48.079Z"
+          },
+          {
+            "role": "model",
+            "content": "How long have you been experiencing this, and are you having any other symptoms like fever or shortness of breath?",
+            "contentEnglish": "How long have you been experiencing this, and are you having any other symptoms like fever or shortness of breath?",
+            "timestamp": "2026-07-05T05:34:48.515Z"
+          }
+        ],
+        "completed": false
+      },
+      {
+        "sessionId": "ses_65bd53705b089950",
+        "timestamp": "2026-07-05T05:52:12.425Z",
+        "language": "en",
+        "symptomsRaw": "I have a headache and fever for 2 days",
+        "symptomsEnglish": "Headache, fever, chest pain, and difficulty breathing.",
+        "triageTier": "🔴 Emergency",
+        "explanation": "You reported experiencing chest pain and difficulty breathing. These are serious symptoms that could indicate a life-threatening condition such as a heart attack, pulmonary embolism, or a severe respiratory issue. It's critical to have these evaluated immediately to ensure your safety and receive prompt treatment.",
+        "recommendations": [
+          "Call emergency services immediately (e.g., 911 in the US) or have someone drive you to the nearest emergency room.",
+          "Do not drive yourself if you are experiencing chest pain or difficulty breathing.",
+          "Try to remain calm and rest while waiting for help to arrive."
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "I have a headache and fever for 2 days",
+            "contentEnglish": "I have a headache and fever for 2 days",
+            "timestamp": "2026-07-05T05:52:12.428Z"
+          },
+          {
+            "role": "model",
+            "content": "What is your current temperature? Are you experiencing any other symptoms like a stiff neck, sensitivity to light, severe vomiting, or confusion?",
+            "contentEnglish": "What is your current temperature? Are you experiencing any other symptoms like a stiff neck, sensitivity to light, severe vomiting, or confusion?",
+            "timestamp": "2026-07-05T05:52:17.012Z"
+          },
+          {
+            "role": "user",
+            "content": "I have chest pain and difficulty breathing",
+            "contentEnglish": "I have chest pain and difficulty breathing",
+            "timestamp": "2026-07-05T05:58:09.936Z"
+          },
+          {
+            "role": "model",
+            "content": "You reported experiencing chest pain and difficulty breathing. These are serious symptoms that could indicate a life-threatening condition such as a heart attack, pulmonary embolism, or a severe respiratory issue. It's critical to have these evaluated immediately to ensure your safety and receive prompt treatment.",
+            "contentEnglish": "You reported experiencing chest pain and difficulty breathing. These are serious symptoms that could indicate a life-threatening condition such as a heart attack, pulmonary embolism, or a severe respiratory issue. It's critical to have these evaluated immediately to ensure your safety and receive prompt treatment.",
+            "timestamp": "2026-07-05T05:58:14.537Z"
+          }
+        ],
+        "completed": true
+      },
+      {
+        "sessionId": "ses_2b3acb6bd9458e62",
+        "timestamp": "2026-07-05T05:59:26.240Z",
+        "language": "am",
+        "symptomsRaw": "ራስ ምታት አለብኝ",
+        "symptomsEnglish": "ራስ ምታት አለብኝ; ሀይ.",
+        "triageTier": "🟢 Self-care",
+        "explanation": "Your symptoms appear mild and of short duration. They are safe to manage at home with self-care measures and monitoring.",
+        "recommendations": [
+          "Get ample rest and avoid strenuous physical activity.",
+          "Stay well hydrated by drinking water or herbal teas.",
+          "Monitor your symptoms closely. If they persist for more than 3 days or get worse, see a doctor."
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "ራስ ምታት አለብኝ",
+            "contentEnglish": "I have a headache",
+            "timestamp": "2026-07-05T05:59:28.073Z"
+          },
+          {
+            "role": "model",
+            "content": "ከ1 እስከ 10 ባለው ሚዛን ላይ፣ 10 ሊታሰብ የሚችል እጅግ በጣም የከፋ ህመም ቢሆን፣ የራስ ምታትዎ ክብደት ምን ያህል ነው? ሌሎች ምልክቶች እያጋጠሙዎት ነው፣ ለምሳሌ ትኩሳት፣ የአንገት ግትርነት፣ የእይታ ለውጦች ወይም ግራ መጋባት?",
+            "contentEnglish": "On a scale of 1 to 10, with 10 being the worst pain imaginable, how severe is your headache? Are you experiencing any other symptoms, such as fever, neck stiffness, vision changes, or confusion?",
+            "timestamp": "2026-07-05T05:59:37.897Z"
+          },
+          {
+            "role": "user",
+            "content": "ሀይ.",
+            "contentEnglish": "ሀይ.",
+            "timestamp": "2026-07-05T07:08:10.572Z"
+          },
+          {
+            "role": "model",
+            "content": "Your symptoms appear mild and of short duration. They are safe to manage at home with self-care measures and monitoring.",
+            "contentEnglish": "Your symptoms appear mild and of short duration. They are safe to manage at home with self-care measures and monitoring.",
+            "timestamp": "2026-07-05T07:08:31.709Z"
+          }
+        ],
+        "completed": true
+      },
+      {
+        "sessionId": "ses_0a7ef859bba7af17",
+        "timestamp": "2026-07-05T07:10:56.475Z",
+        "language": "en",
+        "symptomsRaw": "And understanding what I am saying.",
+        "symptomsEnglish": "And understanding what I am saying.",
+        "triageTier": "Pending",
+        "explanation": "",
+        "recommendations": [],
+        "messages": [
+          {
+            "role": "user",
+            "content": "And understanding what I am saying.",
+            "contentEnglish": "And understanding what I am saying.",
+            "timestamp": "2026-07-05T07:10:56.476Z"
+          },
+          {
+            "role": "model",
+            "content": "Thank you for letting me know. I am here to help. Could you please tell me about the symptoms you are experiencing today?",
+            "contentEnglish": "Thank you for letting me know. I am here to help. Could you please tell me about the symptoms you are experiencing today?",
+            "timestamp": "2026-07-05T07:11:00.064Z"
+          },
+          {
+            "role": "user",
+            "content": "\"Voice input currently uses browser-native Speech Recognition API with graceful fallback messaging when Google Cloud Speech credentials are not configured. Full GCP Speech-to-Text integration is architected and ready for production deployment.\"",
+            "contentEnglish": "\"Voice input currently uses browser-native Speech Recognition API with graceful fallback messaging when Google Cloud Speech credentials are not configured. Full GCP Speech-to-Text integration is architected and ready for production deployment.\"",
+            "timestamp": "2026-07-05T07:19:30.418Z"
+          },
+          {
+            "role": "model",
+            "content": "I apologize, it seems I didn't catch your symptoms clearly. Could you please describe what you are experiencing today?",
+            "contentEnglish": "I apologize, it seems I didn't catch your symptoms clearly. Could you please describe what you are experiencing today?",
+            "timestamp": "2026-07-05T07:19:33.774Z"
+          }
+        ],
+        "completed": false
+      }
+    ]
+  },
+  "pat_d4djcsg6": {
+    "patientId": "pat_d4djcsg6",
+    "createdAt": "2026-07-05T17:37:52.539Z",
+    "updatedAt": "2026-07-05T17:48:10.899Z",
+    "sessions": [
+      {
+        "sessionId": "ses_96dce0c3f5be8988",
+        "timestamp": "2026-07-05T17:37:48.802Z",
+        "language": "en",
+        "symptomsRaw": "I have a headache and fever for 2 days",
+        "symptomsEnglish": "2-day headache, fever, and sore throat.",
+        "triageTier": "🟡 See a doctor soon",
+        "explanation": "You have a headache that you rated as 7 out of 10, a fever for two days, and a sore throat. These symptoms together suggest you should see a doctor soon for a proper diagnosis and treatment.",
+        "recommendations": [
+          "Rest as much as possible.",
+          "Drink plenty of fluids to stay hydrated.",
+          "You can take over-the-counter pain relievers like paracetamol (Tylenol) or ibuprofen (Advil) to help with the headache and fever, following the package instructions.",
+          "Please consult a doctor within 1-3 days for further evaluation and management."
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "I have a headache and fever for 2 days",
+            "contentEnglish": "I have a headache and fever for 2 days",
+            "timestamp": "2026-07-05T17:37:48.803Z"
+          },
+          {
+            "role": "model",
+            "content": "Thank you for sharing. Could you please tell me how severe your headache is on a scale of 1 to 10, where 1 is very mild and 10 is the worst pain you've ever felt? Also, are you experiencing any other symptoms besides headache and fever, such as body aches, sore throat, or nausea?",
+            "contentEnglish": "Thank you for sharing. Could you please tell me how severe your headache is on a scale of 1 to 10, where 1 is very mild and 10 is the worst pain you've ever felt? Also, are you experiencing any other symptoms besides headache and fever, such as body aches, sore throat, or nausea?",
+            "timestamp": "2026-07-05T17:37:52.526Z"
+          },
+          {
+            "role": "user",
+            "content": "7",
+            "contentEnglish": "7",
+            "timestamp": "2026-07-05T17:38:27.459Z"
+          },
+          {
+            "role": "model",
+            "content": "Thank you. And are you experiencing any other symptoms besides headache and fever, such as body aches, sore throat, or nausea?",
+            "contentEnglish": "Thank you. And are you experiencing any other symptoms besides headache and fever, such as body aches, sore throat, or nausea?",
+            "timestamp": "2026-07-05T17:38:30.221Z"
+          },
+          {
+            "role": "user",
+            "content": "sore throat",
+            "contentEnglish": "sore throat",
+            "timestamp": "2026-07-05T17:38:58.302Z"
+          },
+          {
+            "role": "model",
+            "content": "You have a headache that you rated as 7 out of 10, a fever for two days, and a sore throat. These symptoms together suggest you should see a doctor soon for a proper diagnosis and treatment.",
+            "contentEnglish": "You have a headache that you rated as 7 out of 10, a fever for two days, and a sore throat. These symptoms together suggest you should see a doctor soon for a proper diagnosis and treatment.",
+            "timestamp": "2026-07-05T17:39:02.316Z"
+          }
+        ],
+        "completed": true
+      },
+      {
+        "sessionId": "ses_88bdcc65aa0cdaf2",
+        "timestamp": "2026-07-05T17:40:18.783Z",
+        "language": "en",
+        "symptomsRaw": "i have also headache",
+        "symptomsEnglish": "Fever, headache, breathlessness.",
+        "triageTier": "🔴 Emergency",
+        "explanation": "You mentioned you cannot breathe, which is a serious symptom requiring immediate medical attention. We must act quickly to ensure your safety.",
+        "recommendations": [
+          "Seek immediate medical care at the nearest hospital or clinic right now.",
+          "Do not delay. Difficulty breathing can be life-threatening.",
+          "If possible, have someone drive you to the emergency room, or call an ambulance."
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "i have also headache",
+            "contentEnglish": "i have also headache",
+            "timestamp": "2026-07-05T17:40:18.783Z"
+          },
+          {
+            "role": "model",
+            "content": "Thank you for letting me know. Can you please tell me how severe your headache is on a scale of 1 to 10, where 1 is very mild and 10 is the worst pain ever? Also, do you have any other symptoms, like fever or sore throat?",
+            "contentEnglish": "Thank you for letting me know. Can you please tell me how severe your headache is on a scale of 1 to 10, where 1 is very mild and 10 is the worst pain ever? Also, do you have any other symptoms, like fever or sore throat?",
+            "timestamp": "2026-07-05T17:40:22.998Z"
+          },
+          {
+            "role": "user",
+            "content": "yeah",
+            "contentEnglish": "yeah",
+            "timestamp": "2026-07-05T17:40:56.037Z"
+          },
+          {
+            "role": "model",
+            "content": "Thank you for confirming. Could you please tell me how severe your headache is on a scale of 1 to 10, where 1 is very mild and 10 is the worst pain ever? Also, when you said 'yeah' to 'do you have any other symptoms, like fever or sore throat?', did you mean you have a fever, a sore throat, or both? Please tell me which ones.",
+            "contentEnglish": "Thank you for confirming. Could you please tell me how severe your headache is on a scale of 1 to 10, where 1 is very mild and 10 is the worst pain ever? Also, when you said 'yeah' to 'do you have any other symptoms, like fever or sore throat?', did you mean you have a fever, a sore throat, or both? Please tell me which ones.",
+            "timestamp": "2026-07-05T17:41:01.097Z"
+          },
+          {
+            "role": "user",
+            "content": "9",
+            "contentEnglish": "9",
+            "timestamp": "2026-07-05T17:41:28.047Z"
+          },
+          {
+            "role": "model",
+            "content": "Thank you for letting me know your headache is a 9 out of 10, which is very severe. To help me understand your situation better, could you please confirm if you are also experiencing a fever, a sore throat, or both?",
+            "contentEnglish": "Thank you for letting me know your headache is a 9 out of 10, which is very severe. To help me understand your situation better, could you please confirm if you are also experiencing a fever, a sore throat, or both?",
+            "timestamp": "2026-07-05T17:41:37.128Z"
+          },
+          {
+            "role": "user",
+            "content": "fever also i cant breath",
+            "contentEnglish": "fever also i cant breath",
+            "timestamp": "2026-07-05T17:42:09.487Z"
+          },
+          {
+            "role": "model",
+            "content": "You mentioned you cannot breathe, which is a serious symptom requiring immediate medical attention. We must act quickly to ensure your safety.",
+            "contentEnglish": "You mentioned you cannot breathe, which is a serious symptom requiring immediate medical attention. We must act quickly to ensure your safety.",
+            "timestamp": "2026-07-05T17:42:11.739Z"
+          }
+        ],
+        "completed": true
+      },
+      {
+        "sessionId": "ses_d2a9c85307f31f9c",
+        "timestamp": "2026-07-05T17:43:47.013Z",
+        "language": "am",
+        "symptomsRaw": "የደረት ሕመም አለብኝ እና መተንፈስ አልችልም",
+        "symptomsEnglish": "I have chest pain and I cannot breathe.",
+        "triageTier": "🔴 Emergency",
+        "explanation": "የደረት ህመም እና የመተንፈስ ችግር እንደ አደገኛ የጤና ሁኔታ ይታያሉ. እነዚህ ምልክቶች አስቸኳይ የህክምና እርዳታ ያስፈልጋቸዋል.",
+        "recommendations": [
+          "ወዲያውኑ ወደ ህክምና ተቋም ይሂዱ ወይም ወደ ድንገተኛ ክፍል ይደውሉ.",
+          "አሁን እርዳታ ለማግኘት ቤተሰብ ወይም ጓደኛ ካለዎት እንዲያግዝዎት ይጠይቁ."
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "የደረት ሕመም አለብኝ እና መተንፈስ አልችልም",
+            "contentEnglish": "I have chest pain and I cannot breathe.",
+            "timestamp": "2026-07-05T17:43:50.858Z"
+          },
+          {
+            "role": "model",
+            "content": "የደረት ህመም እና የመተንፈስ ችግር እንደ አደገኛ የጤና ሁኔታ ይታያሉ. እነዚህ ምልክቶች አስቸኳይ የህክምና እርዳታ ያስፈልጋቸዋል.",
+            "contentEnglish": "የደረት ህመም እና የመተንፈስ ችግር እንደ አደገኛ የጤና ሁኔታ ይታያሉ. እነዚህ ምልክቶች አስቸኳይ የህክምና እርዳታ ያስፈልጋቸዋል.",
+            "timestamp": "2026-07-05T17:43:53.106Z"
+          }
+        ],
+        "completed": true
+      },
+      {
+        "sessionId": "ses_154e31a78887f034",
+        "timestamp": "2026-07-05T17:46:39.110Z",
+        "language": "om",
+        "symptomsRaw": "harganun baay'ee narakkisaa dubbachu hin danda'uu ",
+        "symptomsEnglish": "harganun baay'ee narakkisaa dubbachu hin danda'uu ",
+        "triageTier": "🔴 Emergency",
+        "explanation": "Harganuu dadhabuun mallattoo balaa ta'uu waan danda'eef, hatattamaan gara mana yaalaa deemuu qabdu. Lubbuu namaatti waan dammaqsuuf, yeroo gabaabaa keessatti yaalamuun dirqama.",
+        "recommendations": [
+          "Dhaqqabaa yaalaa hatattamaa argachuuf, gara mana yaalaa yookiin kilinikaatti adeemsa saffisaa godhaa.",
+          "Nama si gargaaruu danda'u yookiin konkolaataa geejjibaa fayyadamtanii gara mana yaalaa deemaa.",
+          "Hamma mana yaalaa geessanitti boqonnaa fudhadhaa."
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "harganun baay'ee narakkisaa dubbachu hin danda'uu ",
+            "contentEnglish": "harganun baay'ee narakkisaa dubbachu hin danda'uu ",
+            "timestamp": "2026-07-05T17:46:46.156Z"
+          },
+          {
+            "role": "model",
+            "content": "Mallattoon kun yeroo meeqa ture? Sadarkaa 1-10 irratti cimina isaa meeqa?",
+            "contentEnglish": "Mallattoon kun yeroo meeqa ture? Sadarkaa 1-10 irratti cimina isaa meeqa?",
+            "timestamp": "2026-07-05T17:46:49.988Z"
+          },
+          {
+            "role": "user",
+            "content": "6",
+            "contentEnglish": "6",
+            "timestamp": "2026-07-05T17:47:10.434Z"
+          },
+          {
+            "role": "model",
+            "content": "Harganuu dadhabuun mallattoo balaa ta'uu waan danda'eef, hatattamaan gara mana yaalaa deemuu qabdu. Lubbuu namaatti waan dammaqsuuf, yeroo gabaabaa keessatti yaalamuun dirqama.",
+            "contentEnglish": "Harganuu dadhabuun mallattoo balaa ta'uu waan danda'eef, hatattamaan gara mana yaalaa deemuu qabdu. Lubbuu namaatti waan dammaqsuuf, yeroo gabaabaa keessatti yaalamuun dirqama.",
+            "timestamp": "2026-07-05T17:47:14.428Z"
+          }
+        ],
+        "completed": true
+      },
+      {
+        "sessionId": "ses_04fd9b239928b5d9",
+        "timestamp": "2026-07-05T17:48:02.128Z",
+        "language": "om",
+        "symptomsRaw": "manni yaalaa narraa baay'ee fagaataa",
+        "symptomsEnglish": "manni yaalaa narraa baay'ee fagaataa",
+        "triageTier": "Pending",
+        "explanation": "",
+        "recommendations": [],
+        "messages": [
+          {
+            "role": "user",
+            "content": "manni yaalaa narraa baay'ee fagaataa",
+            "contentEnglish": "manni yaalaa narraa baay'ee fagaataa",
+            "timestamp": "2026-07-05T17:48:07.063Z"
+          },
+          {
+            "role": "model",
+            "content": "Mallattoon kun yeroo meeqa ture? Sadarkaa 1-10 irratti cimina isaa meeqa?",
+            "contentEnglish": "Mallattoon kun yeroo meeqa ture? Sadarkaa 1-10 irratti cimina isaa meeqa?",
+            "timestamp": "2026-07-05T17:48:10.889Z"
+          }
+        ],
+        "completed": false
+      }
+    ]
+  },
+  "pat_3tuttupl": {
+    "patientId": "pat_3tuttupl",
+    "createdAt": "2026-07-05T17:51:23.725Z",
+    "updatedAt": "2026-07-05T17:51:23.725Z",
+    "sessions": [
+      {
+        "sessionId": "ses_72a0260543c33d75",
+        "timestamp": "2026-07-05T17:51:09.844Z",
+        "language": "om",
+        "symptomsRaw": "Successfully initialized Go",
+        "symptomsEnglish": "Successfully initialized Go",
+        "triageTier": "Pending",
+        "explanation": "",
+        "recommendations": [],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Successfully initialized Go",
+            "contentEnglish": "Successfully initialized Go",
+            "timestamp": "2026-07-05T17:51:18.749Z"
+          },
+          {
+            "role": "model",
+            "content": "Mallattoon kun yeroo meeqa ture? Sadarkaa 1-10 irratti cimina isaa meeqa?",
+            "contentEnglish": "Mallattoon kun yeroo meeqa ture? Sadarkaa 1-10 irratti cimina isaa meeqa?",
+            "timestamp": "2026-07-05T17:51:23.704Z"
+          }
+        ],
+        "completed": false
+      }
+    ]
+  },
+  "pat_t8uskc1s": {
+    "patientId": "pat_t8uskc1s",
+    "createdAt": "2026-07-05T17:51:44.484Z",
+    "updatedAt": "2026-07-05T18:25:13.204Z",
+    "sessions": [
+      {
+        "sessionId": "ses_071d00c8f9b96007",
+        "timestamp": "2026-07-05T17:51:38.740Z",
+        "language": "en",
+        "symptomsRaw": "Successfully initialized Google Gen AI Client",
+        "symptomsEnglish": "Successfully initialized Google Gen AI Client",
+        "triageTier": "Pending",
+        "explanation": "",
+        "recommendations": [],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Successfully initialized Google Gen AI Client",
+            "contentEnglish": "Successfully initialized Google Gen AI Client",
+            "timestamp": "2026-07-05T17:51:38.740Z"
+          },
+          {
+            "role": "model",
+            "content": "How long have you been experiencing this? On a scale of 1-10, how severe is it?",
+            "contentEnglish": "How long have you been experiencing this? On a scale of 1-10, how severe is it?",
+            "timestamp": "2026-07-05T17:51:44.471Z"
+          }
+        ],
+        "completed": false
+      },
+      {
+        "sessionId": "ses_2fe40426e3a74302",
+        "timestamp": "2026-07-05T18:09:55.492Z",
+        "language": "en",
+        "symptomsRaw": "hey",
+        "symptomsEnglish": "hey",
+        "triageTier": "Pending",
+        "explanation": "",
+        "recommendations": [],
+        "messages": [
+          {
+            "role": "user",
+            "content": "hey",
+            "contentEnglish": "hey",
+            "timestamp": "2026-07-05T18:09:55.495Z"
+          },
+          {
+            "role": "model",
+            "content": "How long have you been experiencing this? On a scale of 1-10, how severe is it?",
+            "contentEnglish": "How long have you been experiencing this? On a scale of 1-10, how severe is it?",
+            "timestamp": "2026-07-05T18:10:09.426Z"
+          }
+        ],
+        "completed": false
+      },
+      {
+        "sessionId": "ses_3e40ef9a2a8c0db9",
+        "timestamp": "2026-07-05T18:16:58.006Z",
+        "language": "en",
+        "symptomsRaw": "hey",
+        "symptomsEnglish": "hey",
+        "triageTier": "Pending",
+        "explanation": "",
+        "recommendations": [],
+        "messages": [
+          {
+            "role": "user",
+            "content": "hey",
+            "contentEnglish": "hey",
+            "timestamp": "2026-07-05T18:16:58.008Z"
+          },
+          {
+            "role": "model",
+            "content": "How long have you been experiencing this? On a scale of 1-10, how severe is it?",
+            "contentEnglish": "How long have you been experiencing this? On a scale of 1-10, how severe is it?",
+            "timestamp": "2026-07-05T18:17:07.636Z"
+          }
+        ],
+        "completed": false
+      },
+      {
+        "sessionId": "ses_27dfcbaf59db0af0",
+        "timestamp": "2026-07-05T18:24:47.021Z",
+        "language": "en",
+        "symptomsRaw": "hey",
+        "symptomsEnglish": "hey",
+        "triageTier": "Pending",
+        "explanation": "",
+        "recommendations": [],
+        "messages": [
+          {
+            "role": "user",
+            "content": "hey",
+            "contentEnglish": "hey",
+            "timestamp": "2026-07-05T18:24:47.026Z"
+          },
+          {
+            "role": "model",
+            "content": "How long have you been experiencing this? On a scale of 1-10, how severe is it?",
+            "contentEnglish": "How long have you been experiencing this? On a scale of 1-10, how severe is it?",
+            "timestamp": "2026-07-05T18:25:13.184Z"
+          }
+        ],
+        "completed": false
+      }
+    ]
+  },
+  "pat_rt6sabve": {
+    "patientId": "pat_rt6sabve",
+    "createdAt": "2026-07-05T18:29:23.927Z",
+    "updatedAt": "2026-07-05T18:29:23.927Z",
+    "sessions": [
+      {
+        "sessionId": "ses_774a9f09294828a1",
+        "timestamp": "2026-07-05T18:29:15.864Z",
+        "language": "en",
+        "symptomsRaw": "hey",
+        "symptomsEnglish": "hey",
+        "triageTier": "Pending",
+        "explanation": "",
+        "recommendations": [],
+        "messages": [
+          {
+            "role": "user",
+            "content": "hey",
+            "contentEnglish": "hey",
+            "timestamp": "2026-07-05T18:29:15.869Z"
+          },
+          {
+            "role": "model",
+            "content": "How long have you been experiencing this? On a scale of 1-10, how severe is it?",
+            "contentEnglish": "How long have you been experiencing this? On a scale of 1-10, how severe is it?",
+            "timestamp": "2026-07-05T18:29:23.899Z"
+          }
+        ],
+        "completed": false
       }
     ]
   }
